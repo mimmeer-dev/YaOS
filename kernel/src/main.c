@@ -28,10 +28,11 @@ void PIC_init() {
 }
 
 void _kentry() {
+    PIC_init();
     clear(0x0B);
     kprint("K");
     while (true) {
-        // do nothing
+        asm("hlt");
     }
     return;
 }
