@@ -2,6 +2,7 @@
 #include "io.h"
 #include <stdbool.h>
 
+void kpanic(int code);
 
 void PIC_init() {
     outb(PIC1_COMMAND, ICW1_INIT | ICW1_ICW4);  // starts the initialization sequence (in cascade mode)
@@ -30,9 +31,38 @@ void PIC_init() {
 void _kentry() {
     PIC_init();
     clear(0x0B);
+		kpanic(3);
     kprint("K");
     while (true) {
         asm("hlt");
     }
     return;
+}
+
+void kpanic(int code) {
+	if (code==3) {
+		set_attrib(0x0E);
+		kprint("-- KERNEL BREAKPOINT -- Press space to return.\n");
+		return;
+	}
+	clear(0x4F);
+	kprint("Error.\nType: ");
+	switch (code) {
+		case 0:
+			kprint("Divide Error.");
+			break;
+		case 1:
+			kprint("Debug Error.");
+			break;
+		case 3:
+			kprint("Breakpoint");
+			break;
+		default:
+			kprint("Unknown or manual trigger.");
+			break;
+	}
+	for (;;) {
+		asm("cli");
+		asm("hlt");
+	}
 }
