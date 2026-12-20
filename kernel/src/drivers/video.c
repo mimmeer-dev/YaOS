@@ -26,6 +26,10 @@ void kputchar(char c, unsigned char attributes) {
         cursorY++;
         cursorX = 0;
     }
+    if (c=='\n') {
+        cursorX=0;
+        cursorY++;
+    }
     return;
 }
 
@@ -49,12 +53,6 @@ void putstr(char *c, unsigned char attributes) {
         if (*letter==0x00) {
             printing=false;
             break;
-        }
-        if (*letter=='\n') {
-            cursorX=0;
-            cursorY++;
-            i++;
-            continue;
         }
         kputchar(*letter, attributes);
         i++;
