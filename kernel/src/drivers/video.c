@@ -18,6 +18,11 @@ void aputchar(int x, int y, char c, unsigned char attributes) {
 }
 
 void kputchar(char c, unsigned char attributes) {
+    if (c=='\n') {
+        cursorX=0;
+        cursorY++;
+        return;
+    }
     int memAddress = (cursorX+(cursorY*80))*2;
     *(video_memory+memAddress) = c;
     *(video_memory+memAddress+1) = attributes;
@@ -25,10 +30,6 @@ void kputchar(char c, unsigned char attributes) {
     if (cursorX>VGA_SCREEN_WIDTH-1) {
         cursorY++;
         cursorX = 0;
-    }
-    if (c=='\n') {
-        cursorX=0;
-        cursorY++;
     }
     return;
 }
