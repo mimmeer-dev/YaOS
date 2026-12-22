@@ -34,7 +34,7 @@ void KB_intHandler(void) {
     isShifted = isBreak ? 0 : 1;
     return;
   }
-  if (keyBufferIdx<KEY_KEYBUF_LENGTH) {
+  if (keyBufferIdx<KEY_KEYBUF_LENGTH && !isBreak) {
     keyBuffer[keyBufferIdx] = key;
     keyBufferIdx = (uint8_t)(keyBufferIdx + 1);
   }
