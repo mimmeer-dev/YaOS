@@ -29,10 +29,10 @@ static void idt_set_gate(uint8_t num, uint32_t handler, uint16_t sel, uint8_t fl
 }
 
 void interrupt_handler(struct registers *r) {
+    int iNo = r->int_no;
     set_attrib(0x0D);
-    kprint("!");
-    if (r->int_no > 0x1F) { // PIC interrupt
-        PIC_sendEOI(r->int_no-0x20);
+    if (iNo > 0x1F && iNo < 0x30) { // PIC interrupt
+        PIC_sendEOI(iNo-0x20);
     }
 }
 
