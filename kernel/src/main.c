@@ -1,5 +1,6 @@
 #include "video.h"
 #include "io.h"
+#include "interrupt.h"
 #include <stdbool.h>
 
 void kpanic(int code);
@@ -29,14 +30,17 @@ void PIC_init() {
 }
 
 void _kentry() {
-    PIC_init();
-    clear(0x0B);
-		kpanic(3);
-    kprint("K");
-    while (true) {
-        asm("hlt");
-    }
-    return;
+	idt_init(0x08);
+	PIC_init();
+	asm("sti");
+	clear(0x0B);
+	kprint("Kernel Loading with interrupts...\n");
+	set_attrib(0x07);
+	kprint("If you see a green '!' in the corner, it hit a interrupt.");
+	while (true) {
+		asm("hlt");
+	}
+	return;
 }
 
 void kpanic(int code) {
