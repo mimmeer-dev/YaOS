@@ -36,7 +36,7 @@ void _kentry() {
 	clear(0x0B);
 	kprint("Kernel Loading with interrupts...\n");
 	set_attrib(0x07);
-	kprint("If you see a green '!' in the corner, it hit a interrupt.");
+	kprint("GREEN = PIC; RED = EXCEPTION");
 	while (true) {
 		asm("hlt");
 	}
