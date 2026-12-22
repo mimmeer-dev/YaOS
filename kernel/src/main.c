@@ -37,7 +37,7 @@ void _kentry() {
 	clear(0x0B);
 	kprint("Kernel Loading with interrupts...\n");
 	while (true) {
-		char key = (char)getLatestKeyAscii();
+		uint8_t key = getLatestKeyAscii();
 		if (key!=0xFF) {
 			putchar(key);
 		}

@@ -31,8 +31,8 @@ static void idt_set_gate(uint8_t num, uint32_t handler, uint16_t sel, uint8_t fl
 
 void interrupt_handler(struct registers *r) {
     int iNo = r->int_no;
-    if (iNo > 0x1F && iNo < 0x30) { // PIC interrupt
-        if (iNo == 0x20) {
+    if (iNo >= 0x20 && iNo <= 0x30) { // PIC interrupt
+        if (iNo == 0x21) {
             // Keyboard
             KB_intHandler();
         }

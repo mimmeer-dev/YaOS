@@ -26,24 +26,23 @@ static const uint8_t scancodeMappingLowercase[128] = {
 int isShifted = 0;
 
 void KB_intHandler(void) {
-  uint8_t rawKey = inb(0x60);
+  uint8_t scancode = inb(0x60);
+  uint8_t isBreak = scancode&0x80;
+  uint8_t key = scancode&0x7F;
+  if (key == 0x2A || key == 0x36) {
+    isShifted = isBreak ? 0 : 1;
+    return;
+  }
   if (keyBufferIdx<KEY_KEYBUF_LENGTH) {
-    uint8_t key = rawKey&0x80;
     keyBuffer[keyBufferIdx] = key;
     keyBufferIdx = (uint8_t)(keyBufferIdx + 1);
-    if (key==0x2A || key==0x36) {
-      if (key!=rawKey) { // so we say we let go
-        isShifted = 0;
-      } else {
-        isShifted = 1;
-      }
-    }
+    
   }
 }
 
 uint8_t getLatestKeyAscii() {
   if (keyBufferIdx>0) {
-    return scancodeMappingLowercase[keyBuffer[keyBufferIdx]];
+    return scancodeMappingLowercase[keyBuffer[keyBufferIdx-1]];
   } else {
     return 0xFF; // no key
   }

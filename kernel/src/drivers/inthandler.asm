@@ -10,7 +10,9 @@ isr_%1:
     push dword %1
     pushad
     cld    ; C code following the sysV ABI requires DF to be clear on function entry
+    push esp
     call interrupt_handler
+    add esp, 4
     popad
     add esp, 8 ; discard the 2 arguments now.
     iret ; return
@@ -22,7 +24,9 @@ default_isr:
     push dword 0xFF ; make it so we know it's undefined.
     pushad
     cld    ; C code following the sysV ABI requires DF to be clear on function entry
+    push esp
     call interrupt_handler
+    add esp, 4
     popad
     add esp, 8 ; discard the 2 arguments now.
     iret ; return
