@@ -1,5 +1,4 @@
 extern interrupt_handler
-extern PIC_interrupt_handler
 
 %macro ISRHANDLER 2
 global isr_%1

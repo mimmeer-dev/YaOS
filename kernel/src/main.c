@@ -1,6 +1,7 @@
 #include "video.h"
 #include "io.h"
 #include "interrupt.h"
+#include "kernel.h"
 #include <stdbool.h>
 #include "keyboard.h"
 
@@ -39,8 +40,10 @@ void _kentry() {
 	while (true) {
 		uint8_t key = getLatestKeyAscii();
 		if (key!=0xFF) {
-			putchar(key);
+			kprint("key!");
 		}
+		kprint("Kernel Working...\n");
+		asm("hlt");
 	}
 	return;
 }
@@ -55,12 +58,54 @@ void kpanic(int code) {
 	kprint("Error.\nType: ");
 	switch (code) {
 		case 0:
-			kprint("Divide Error.");
+			kprint("Divide Error");
 			break;
 		case 1:
-			kprint("Debug Error.");
+			kprint("Debug Error");
 			break;
 		case 3:
+			kprint("Breakpoint");
+			break;
+		case 4:
+			kprint("Overflow");
+			break;
+		case 5:
+			kprint("Bound Range Exceeded");
+			break;
+		case 6:
+			kprint("Breakpoint");
+			break;
+		case 7:
+			kprint("Breakpoint");
+			break;
+		case 8:
+			kprint("Breakpoint");
+			break;
+		case 9:
+			kprint("Breakpoint");
+			break;
+		case 10:
+			kprint("Breakpoint");
+			break;
+		case 11:
+			kprint("Breakpoint");
+			break;
+		case 12:
+			kprint("Breakpoint");
+			break;
+		case 13:
+			kprint("Breakpoint");
+			break;
+		case 14:
+			kprint("Breakpoint");
+			break;
+		case 15:
+			kprint("Breakpoint");
+			break;
+		case 16:
+			kprint("Breakpoint");
+			break;
+		case 17:
 			kprint("Breakpoint");
 			break;
 		default:

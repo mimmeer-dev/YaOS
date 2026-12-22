@@ -1,6 +1,6 @@
 rwildcard = $(foreach d,$(wildcard $1*),$(call rwildcard,$d/,$2) $(filter $2,$d))
 QEMU := qemu-system-i386
-QEMU_ARGS := -m 1G -d int,cpu_reset -no-reboot # this OS will target 1GB of RAM
+QEMU_ARGS := -m 1G -d int,cpu_reset -D qemu.log -no-reboot -monitor stdio # this OS will target 1GB of RAM
 
 # Directories #
 BOOTLD_DIR := ./bootloader

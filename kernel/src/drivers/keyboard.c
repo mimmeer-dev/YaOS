@@ -1,5 +1,6 @@
 #include "keyboard.h"
 #include "io.h"
+#include "video.h"
 
 uint8_t keyBuffer[KEY_KEYBUF_LENGTH] = { 0 };
 uint8_t keyBufferIdx = 0;
@@ -36,8 +37,8 @@ void KB_intHandler(void) {
   if (keyBufferIdx<KEY_KEYBUF_LENGTH) {
     keyBuffer[keyBufferIdx] = key;
     keyBufferIdx = (uint8_t)(keyBufferIdx + 1);
-    
   }
+  kprint("key");
 }
 
 uint8_t getLatestKeyAscii() {

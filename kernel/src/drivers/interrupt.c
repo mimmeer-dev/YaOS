@@ -2,6 +2,7 @@
 #include "video.h"
 #include "io.h"
 #include "keyboard.h"
+#include "kernel.h"
 
 extern uintptr_t intVectors[256];
 
@@ -37,6 +38,8 @@ void interrupt_handler(struct registers *r) {
             KB_intHandler();
         }
         PIC_sendEOI(iNo-0x20);
+    } else {
+        kpanic(iNo);
     }
 }
 
