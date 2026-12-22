@@ -35,8 +35,6 @@ void _kentry() {
 	asm("sti");
 	clear(0x0B);
 	kprint("Kernel Loading with interrupts...\n");
-	set_attrib(0x07);
-	kprint("GREEN = PIC; RED = EXCEPTION");
 	while (true) {
 		asm("hlt");
 	}

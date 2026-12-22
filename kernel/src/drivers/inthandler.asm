@@ -1,10 +1,3 @@
-section .rodata
-global intVectors
-
-intVectors:
-    times 256 dd 0
-
-section .text
 extern interrupt_handler
 extern PIC_interrupt_handler
 
@@ -21,12 +14,18 @@ isr_%1:
     popad
     add esp, 8 ; discard the 2 arguments now.
     iret ; return
-
-section .rodata
-    times (intVectors + (%1 * 4)) - $ db 0 ; find the right location
-    dd isr_%1 ; push
-section .text
 %endmacro
+
+global default_isr
+default_isr:
+    push dword 0
+    push dword 0xFF ; make it so we know it's undefined.
+    pushad
+    cld    ; C code following the sysV ABI requires DF to be clear on function entry
+    call interrupt_handler
+    popad
+    add esp, 8 ; discard the 2 arguments now.
+    iret ; return
 
 ; CPU exceptionx
 ISRHANDLER 0, 0
@@ -66,3 +65,22 @@ ISRHANDLER 31, 0 ; 0x1F
 ISRHANDLER 32, 0
 ISRHANDLER 33, 0
 ; finish later
+
+; do some code here:
+section .rodata
+global intVectors
+intVectors:
+%assign i 0
+%rep 256
+    %ifidni __?PASS?__, 2
+        ; Point to isr_<i> if defined, otherwise default_isr
+        %ifdef isr_%[i]
+            dd isr_%[i]
+        %else
+            dd default_isr
+        %endif
+    %else
+        dd default_isr
+    %endif
+%assign i i+1
+%endrep
