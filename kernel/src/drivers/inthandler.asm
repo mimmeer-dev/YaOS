@@ -1,10 +1,10 @@
-section rodata
+section .rodata
 global intVectors
 
 intVectors:
     times 256 dd 0
 
-section text
+section .text
 extern interrupt_handler
 extern PIC_interrupt_handler
 
@@ -22,8 +22,10 @@ isr_%1:
     add esp, 8 ; discard the 2 arguments now.
     iret ; return
 
-section rodata
-dd isr_%1
+section .rodata
+    times (intVectors + (%1 * 4)) - $ db 0 ; find the right location
+    dd isr_%1 ; push
+section .text
 %endmacro
 
 ; CPU exceptionx
