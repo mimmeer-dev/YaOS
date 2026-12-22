@@ -38,12 +38,12 @@ void KB_intHandler(void) {
     keyBuffer[keyBufferIdx] = key;
     keyBufferIdx = (uint8_t)(keyBufferIdx + 1);
   }
-  kprint("key");
 }
 
 uint8_t getLatestKeyAscii() {
   if (keyBufferIdx>0) {
-    return scancodeMappingLowercase[keyBuffer[keyBufferIdx-1]];
+    keyBufferIdx--;
+    return scancodeMappingLowercase[keyBuffer[keyBufferIdx]];
   } else {
     return 0xFF; // no key
   }

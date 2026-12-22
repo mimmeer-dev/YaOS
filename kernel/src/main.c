@@ -32,17 +32,20 @@ void PIC_init() {
 }
 
 void _kentry() {
-	idt_init(0x08);
-	PIC_init();
-	asm("sti");
 	clear(0x0B);
-	kprint("Kernel Loading with interrupts...\n");
+	kprint("YaOS Flexi Kernel ALPHA\n");
+	set_attrib(0x0F);
+	idt_init(0x08);
+	kprint("[DONE] Set up IDT/interrupts.\n");
+	PIC_init();
+	kprint("[DONE] Remapped PIC\n");
+	asm("sti");
+	kprint("KEYBOARD TEST: Type and see what the results are.\n");
 	while (true) {
 		uint8_t key = getLatestKeyAscii();
 		if (key!=0xFF) {
-			kprint("key!");
+			putchar(key);
 		}
-		kprint("Kernel Working...\n");
 		asm("hlt");
 	}
 	return;
