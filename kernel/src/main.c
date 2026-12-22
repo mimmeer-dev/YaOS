@@ -2,6 +2,7 @@
 #include "io.h"
 #include "interrupt.h"
 #include <stdbool.h>
+#include "keyboard.h"
 
 void kpanic(int code);
 
@@ -36,7 +37,10 @@ void _kentry() {
 	clear(0x0B);
 	kprint("Kernel Loading with interrupts...\n");
 	while (true) {
-		asm("hlt");
+		char key = (char)getLatestKeyAscii();
+		if (key!=0xFF) {
+			putchar(key);
+		}
 	}
 	return;
 }

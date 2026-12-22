@@ -1,6 +1,7 @@
 #include "interrupt.h"
 #include "video.h"
 #include "io.h"
+#include "keyboard.h"
 
 extern uintptr_t intVectors[256];
 
@@ -30,8 +31,11 @@ static void idt_set_gate(uint8_t num, uint32_t handler, uint16_t sel, uint8_t fl
 
 void interrupt_handler(struct registers *r) {
     int iNo = r->int_no;
-    set_attrib(0x0D);
     if (iNo > 0x1F && iNo < 0x30) { // PIC interrupt
+        if (iNo == 0x20) {
+            // Keyboard
+            KB_intHandler();
+        }
         PIC_sendEOI(iNo-0x20);
     }
 }
