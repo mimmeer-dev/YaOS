@@ -23,6 +23,15 @@ void kputchar(char c, unsigned char attributes) {
         cursorY++;
         return;
     }
+    else if (c=='\b') {
+        if (cursorX!=0) {
+            cursorX--;
+        } else {
+            cursorY--;
+            cursorX=VGA_SCREEN_WIDTH-1;
+        }
+        return;
+    }
     int memAddress = (cursorX+(cursorY*80))*2;
     *(video_memory+memAddress) = c;
     *(video_memory+memAddress+1) = attributes;
@@ -89,49 +98,4 @@ void kprint(char *c) {
 void set_attrib(unsigned char attributes) {
     savedAttributes = attributes;
     return;
-}
-
-void kprint_int(int32_t value) {
-    char buf[12]; // enough for "-2147483648" + '\0'
-    int idx = 0;
-
-    if (value == 0) {
-        kprint("0");
-        return;
-    }
-
-    uint32_t uval;
-    if (value < 0) {
-        kprint("-");
-        // Avoid undefined behavior on INT32_MIN (-2147483648)
-        uval = (uint32_t)(-(value + 1)) + 1u;
-    } else {
-        uval = (uint32_t)value;
-    }
-
-    while (uval > 0) {
-        buf[idx++] = (char)('0' + (uval % 10u));
-        uval /= 10u;
-    }
-
-    while (idx > 0) {
-        idx--;
-        char out[2] = { buf[idx], '\0' };
-        kprint(out);
-    }
-}
-
-void kprint_hex(uint32_t value) {
-    static const char hex_chars[] = "0123456789ABCDEF";
-    char buf[11];
-    buf[0] = '0';
-    buf[1] = 'x';
-    buf[10] = '\0';
-
-    for (int i = 0; i < 8; i++) {
-        uint8_t nibble = (uint8_t)((value >> ((7 - i) * 4)) & 0xFu);
-        buf[2 + i] = hex_chars[nibble];
-    }
-
-    kprint(buf);
 }

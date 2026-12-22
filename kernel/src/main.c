@@ -133,8 +133,7 @@ void kpanic(int code) {
 			kprint("Security Exception");
 			break;
 		default:
-			kprint("Unknown or manual trigger: Code ");
-			kprint_hex(code);
+			kprint("Unknown or manual trigger.");
 			break;
 	}
 	for (;;) {

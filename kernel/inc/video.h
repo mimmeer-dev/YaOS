@@ -21,8 +21,4 @@ void aputchar(int x, int y, char c, unsigned char attributes);
 
 void set_attrib(unsigned char attributes);
 
-void kprint_int(int32_t value);
-
-void kprint_hex(uint32_t value);
-
 #endif
