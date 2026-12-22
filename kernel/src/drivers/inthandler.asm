@@ -88,16 +88,11 @@ section .rodata
 global intVectors
 intVectors:
 %assign i 0
-%rep 256
-    %ifidni __?PASS?__, 2
-        ; Point to isr_<i> if defined, otherwise default_isr
-        %ifdef isr_%[i]
-            dd isr_%[i]
-        %else
-            dd default_isr
-        %endif
-    %else
-        dd default_isr
-    %endif
+%rep 48
+    dd isr_%[i]
+%assign i i+1
+%endrep
+%rep 208
+    dd default_isr
 %assign i i+1
 %endrep

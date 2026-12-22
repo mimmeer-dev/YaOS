@@ -1,7 +1,7 @@
 NASM := nasm
 AS_FLAGS := -f elf32
 
-CC_FLAGS := -ffreestanding --target=i386-elf -Wall -Wextra
+CC_FLAGS := -ffreestanding --target=i386-elf -Wall -Wextra -fno-builtin-memcpy -fno-builtin
 
 rwildcard = $(foreach d,$(wildcard $1*),$(call rwildcard,$d/,$2) $(filter $2,$d))
 # Directories #

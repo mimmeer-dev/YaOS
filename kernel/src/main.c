@@ -73,43 +73,65 @@ void kpanic(int code) {
 			kprint("Bound Range Exceeded");
 			break;
 		case 6:
-			kprint("Breakpoint");
+			kprint("Invalid Opcode");
 			break;
 		case 7:
-			kprint("Breakpoint");
+			kprint("Device Unavalible");
 			break;
 		case 8:
-			kprint("Breakpoint");
+			kprint("!! Double Fault !!");
 			break;
 		case 9:
-			kprint("Breakpoint");
+			kprint("Reserved");
 			break;
 		case 10:
-			kprint("Breakpoint");
+			kprint("Invalid TSS");
 			break;
 		case 11:
-			kprint("Breakpoint");
+			kprint("Segment not Present");
 			break;
 		case 12:
-			kprint("Breakpoint");
+			kprint("Stack Segment Fault");
 			break;
 		case 13:
-			kprint("Breakpoint");
+			kprint("General Protection Fault");
 			break;
 		case 14:
-			kprint("Breakpoint");
+			kprint("Page Fault");
 			break;
 		case 15:
-			kprint("Breakpoint");
+			kprint("Reserved");
 			break;
 		case 16:
-			kprint("Breakpoint");
+			kprint("Floating Point (x87) exception");
 			break;
 		case 17:
-			kprint("Breakpoint");
+			kprint("Alignment Check");
+			break;
+		case 18:
+			kprint("Machine Check");
+			break;
+		case 19:
+			kprint("Floating Point (SIMD) Exception");
+			break;
+		case 20:
+			kprint("Virtualization Exception");
+			break;
+		case 21:
+			kprint("Control Protection Exception");
+			break;
+		case 28:
+			kprint("Hypervisor Injection Exception");
+			break;
+		case 29:
+			kprint("VMM Communication Exception");
+			break;
+		case 30:
+			kprint("Security Exception");
 			break;
 		default:
-			kprint("Unknown or manual trigger.");
+			kprint("Unknown or manual trigger: Code ");
+			kprint_hex(code);
 			break;
 	}
 	for (;;) {
