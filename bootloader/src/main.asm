@@ -45,6 +45,9 @@ print:
 %include "src/gdt.asm"
 
 protmode:
+    in al, 0x92         ; Fast A20 gate enable
+    or al, 2
+    out 0x92, al
     mov al, 'P'
     mov ah, 0x0E
     int 0x10

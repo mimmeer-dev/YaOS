@@ -52,11 +52,6 @@ void _kentry() {
 }
 
 void kpanic(int code) {
-	if (code==3) {
-		set_attrib(0x0E);
-		kprint("-- KERNEL BREAKPOINT -- Press space to return.\n");
-		return;
-	}
 	clear(0x4F);
 	kprint("Error.\nType: ");
 	switch (code) {
